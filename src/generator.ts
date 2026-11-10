@@ -28,10 +28,6 @@ export function generateSchedule(input: UserInput): Schedule {
     };
 
     return schedule;
-
-    // TODO: Distribute the weekly miles into days (getDays)
-
-    // TODO: Construct final schedule
 }
 
 function resolveInputDefaults(input: UserInput): ResolvedUserInput {

@@ -1,5 +1,5 @@
 'use client';
-import InputForm from './input/page.tsx';
+import InputForm from './InputForm';
 
 export default function Dashboard() {
   return (

@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 // 1. Import the shadcn components at the top
 import { Input } from "@/components/ui/input";

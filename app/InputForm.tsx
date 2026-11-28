@@ -1,12 +1,25 @@
 'use client';
 
-// 1. Import the shadcn components at the top
+import { type SubmitEvent } from "react";
+
+// import shadcn components
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function InputForm() {
+    function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+        // prevent browser from reloading page
+        e.preventDefault();
+
+        // read form data
+        const formData = new FormData(e.currentTarget);
+        
+        console.log(
+            `base: ${formData.get('base')}, target: ${formData.get('target')}, weeks: ${formData.get('weeks')}`
+        );
+    }
     return (
         <div className="min-h-screen grid place-items-center">
             <Card>
@@ -19,7 +32,7 @@ export default function InputForm() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <form action="submit" method="post">
+                    <form onSubmit={handleSubmit}>
                         <div className="inputForm">
                             <Label htmlFor="base">Base Mileage: </Label>
                             <Input type="number" id="base" name="base"></Input>

@@ -1,5 +1,5 @@
 'use client';
-import InputForm from './InputForm';
+import InputForm from '../components/InputForm';
 
 export default function Dashboard() {
   return (

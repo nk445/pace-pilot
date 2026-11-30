@@ -9,16 +9,26 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function InputForm() {
-    function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         // prevent browser from reloading page
-        e.preventDefault();
+        event.preventDefault();
 
         // read form data
-        const formData = new FormData(e.currentTarget);
+        const formData = new FormData(event.currentTarget);
+
+        const response = await fetch("/api/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                base: formData.get('base'),
+                target: formData.get('target'),
+                weeks: formData.get('weeks')
+            }),
+        });
         
-        console.log(
-            `base: ${formData.get('base')}, target: ${formData.get('target')}, weeks: ${formData.get('weeks')}`
-        );
+        const data = await response.json();
+        console.log(data.result.message);
+        
     }
     return (
         <div className="min-h-screen grid place-items-center">

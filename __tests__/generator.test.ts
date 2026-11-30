@@ -5,7 +5,7 @@ import {
     distributeDailyRuns,
     getDays,
     generateSchedule
-} from '../src/generator';
+} from '../server/generator';
 
 describe('calculateWeeklyMileage', () => {
     test('returns array with appropriate mileage progression from user inputs',

@@ -1,3 +1,12 @@
+import {
+    UserInput,
+    ResolvedUserInput,
+    Schedule,
+    Week,
+    Day,
+    Run
+} from "@/types/schedule";
+
 // map # sessions to the days sessions will occur on
 const SESSIONS_TO_ACTIVE_DAYS: Record<number, number[]> = {
     1: [0],                     // Mon
@@ -23,7 +32,6 @@ export function generateSchedule(input: UserInput): Schedule {
     const schedule: Schedule = {
         scheduleId: crypto.randomUUID(),
         creationDate: new Date(),
-        inputs: resolvedInput,
         weeks
     };
 
@@ -98,11 +106,13 @@ export function calculateWeeklyMileage(base: number,
     // create weeks with mileage applied
     for (let i = 0; i < numOfWeeks; ++i) {
         // mileage increase every 4th week until target mileage
-        const mileageIncreases = Math.floor(i / 4);
+        const mileageIncrease = Math.floor(i / 4) * weeklySessions;
 
         // increase by # weekly sessions
-        const currMileage = Math.min(base +
-            (weeklySessions * mileageIncreases),target);
+        const currMileage = Math.min(
+            Number(base) + (mileageIncrease),
+            target
+        );
         weeklyMileage[i] = currMileage;
     }
 

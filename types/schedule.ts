@@ -1,4 +1,4 @@
-type UserInput = {
+export type UserInput = {
   baseMileage?: number;
   targetMileage?: number;
   weeks: number;
@@ -8,12 +8,12 @@ type UserInput = {
   sessions: number;
 };
 
-type ResolvedUserInput = UserInput & {
+export type ResolvedUserInput = UserInput & {
   baseMileage: number;
   targetMileage: number;
 };
 
-type Run = {
+export type Run = {
     runId: string;
     distance: number;
     unit: 'mi' | 'km';
@@ -21,23 +21,22 @@ type Run = {
 }
 
 // Day: Day of the week name/index, list of Run objects, total daily distance.
-type Day = {
+export type Day = {
     dayOfWeek: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
     runList: Run[];
     totalDistance: number;
 }
 
 // Week: Week number, total target mileage, list of Day objects.
-type Week = {
+export type Week = {
     weekNumber: number;
     weeklyMileage: number;
     days: Day[];
 }
 
 // Schedule: Unique ID, creation date, user inputs used, list of Week objects.
-type Schedule = {
+export type Schedule = {
     scheduleId: string;
     creationDate: Date;
-    inputs: UserInput;
     weeks: Week[];
 }

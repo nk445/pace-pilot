@@ -1,4 +1,4 @@
-import { TURBOPACK_CLIENT_BUILD_MANIFEST } from 'next/dist/shared/lib/constants';
+import { UserInput } from "@/types/schedule";
 import {
     calculateWeeklyMileage,
     getWeeks,
@@ -104,7 +104,7 @@ describe('generateSchedule', () => {
 
             const schedule = generateSchedule(userInput);
 
-            console.log(schedule);
+            // console.log(schedule);
             expect(schedule.weeks).toEqual([
                 { weekNumber: 0, weeklyMileage: 18, days: [
                     { dayOfWeek: 'Monday', runList: [], totalDistance: 5 },

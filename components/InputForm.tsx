@@ -22,12 +22,13 @@ export default function InputForm() {
             body: JSON.stringify({
                 base: formData.get('base'),
                 target: formData.get('target'),
-                weeks: formData.get('weeks')
+                weeks: formData.get('weeks'),
+                sessions: formData.get('sessions')
             }),
         });
         
         const data = await response.json();
-        console.log(data.result.message);
+        console.log(data.schedule);
         
     }
     return (
@@ -54,6 +55,10 @@ export default function InputForm() {
                         <div className="inputForm">
                             <Label htmlFor="weeks">Number of Weeks: </Label>
                             <Input type="number" id="weeks" name="weeks"></Input>
+                        </div>
+                        <div>
+                            <Label htmlFor="sessions">Sessions per Week: </Label>
+                            <Input type="number" id="sessions" name="sessions"></Input>
                         </div>
                         <Button type="submit">Submit</Button>
                     </form>

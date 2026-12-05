@@ -1,7 +1,7 @@
 'use Client';
 import { useState } from 'react';
 
-export default function Schedule({weekNum}: {weekNum: number}) {
+export default function WeekItem({weekNum}: {weekNum: number}) {
     const [isOpen, setIsOpen] = useState(false);
 
     return (

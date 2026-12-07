@@ -86,7 +86,7 @@ export function getWeeks(base: number,
         const days = getDays(mileage, weeklySessions);
 
         const week: Week = {
-            weekNumber: i,
+            weekNumber: i + 1,
             weeklyMileage: mileage,
             days
         }

@@ -1,7 +1,13 @@
 'use Client';
+import DayItem from './DayItem';
 import { useState } from 'react';
+import type { Week, Day } from '@/types/schedule';
 
-export default function WeekItem({weekNum}: {weekNum: number}) {
+type Props = {
+  week: Week;
+};
+
+export default function WeekItem({ week }: Props) {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
@@ -10,13 +16,15 @@ export default function WeekItem({weekNum}: {weekNum: number}) {
                 className="border-gray-200 rounded-lg bg-white shadow-sm"
                 onClick={() => setIsOpen(!isOpen)}
             >
-                Week {weekNum}
+                Week {week.weekNumber}
             </div>
 
             <ul style={{display: isOpen ? "block" : "none"}}>
-                <li>Day 1</li>
-                <li>Day 2</li>
-                <li>Day 3</li>
+                {week.days.map((currDay: Day, index: number) => (
+                    <li key={index}>
+                        <DayItem day={currDay}/>
+                    </li>
+                ))}
             </ul>
         </>
     )

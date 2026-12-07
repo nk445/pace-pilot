@@ -5,6 +5,6 @@ type Props = {
 
 export default function DayItem({ day } : Props) {
     return (
-        <p>{day.dayOfWeek}</p>
+        <p>{day.dayOfWeek}: total Distance {day.totalDistance}</p>
     )
 }

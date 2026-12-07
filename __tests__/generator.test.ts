@@ -39,13 +39,13 @@ describe('getWeeks', () => {
                 target, numWeeks, numWeeklySessions);
 
             expect(weeks).toEqual([
-                { weekNumber: 0, weeklyMileage: 30, days: [
-                    { dayOfWeek: 'Monday', runList: [], totalDistance: 3.5 },
+                { weekNumber: 1, weeklyMileage: 30, days: [
+                    { dayOfWeek: 'Monday', runList: [], totalDistance: 3 },
                     { dayOfWeek: 'Tuesday', runList: [], totalDistance: 6 },
-                    { dayOfWeek: 'Wednesday', runList: [], totalDistance: 3.5 },
+                    { dayOfWeek: 'Wednesday', runList: [], totalDistance: 3 },
                     { dayOfWeek: 'Thursday', runList: [], totalDistance: 6 },
-                    { dayOfWeek: 'Friday', runList: [], totalDistance: 3.5 },
-                    { dayOfWeek: 'Saturday', runList: [], totalDistance: 7.5 },
+                    { dayOfWeek: 'Friday', runList: [], totalDistance: 4 },
+                    { dayOfWeek: 'Saturday', runList: [], totalDistance: 8 },
                     { dayOfWeek: 'Sunday', runList: [], totalDistance: 0 }
                 ] },
             ]); 
@@ -61,13 +61,13 @@ describe('distributeDailyRuns', () => {
             let mileage = 15;
             let sessions = 3;
             let weekOfRuns = distributeDailyRuns(mileage, sessions);
-            expect(weekOfRuns).toEqual([4.5, 0, 4.5, 0, 0, 6, 0]);
+            expect(weekOfRuns).toEqual([4, 0, 5, 0, 0, 6, 0]);
 
             // test with 6 days, more mileage
             mileage = 41;
             sessions = 6;
             weekOfRuns = distributeDailyRuns(mileage, sessions);
-            expect(weekOfRuns).toEqual([4.8, 8.2, 4.8, 8.2, 4.8, 10.2, 0]);
+            expect(weekOfRuns).toEqual([5, 8, 5, 8, 5, 10, 0]);
         }
     );
 });
@@ -80,9 +80,9 @@ describe('getDays', () => {
             let sessions = 3;
             let days = getDays(mileage, sessions);
             expect(days).toEqual([
-                { dayOfWeek: 'Monday', runList: [], totalDistance: 4.5 },
+                { dayOfWeek: 'Monday', runList: [], totalDistance: 4 },
                 { dayOfWeek: 'Tuesday', runList: [], totalDistance: 0 },
-                { dayOfWeek: 'Wednesday', runList: [], totalDistance: 4.5 },
+                { dayOfWeek: 'Wednesday', runList: [], totalDistance: 5 },
                 { dayOfWeek: 'Thursday', runList: [], totalDistance: 0 },
                 { dayOfWeek: 'Friday', runList: [], totalDistance: 0 },
                 { dayOfWeek: 'Saturday', runList: [], totalDistance: 6 },
@@ -106,22 +106,22 @@ describe('generateSchedule', () => {
 
             // console.log(schedule);
             expect(schedule.weeks).toEqual([
-                { weekNumber: 0, weeklyMileage: 18, days: [
-                    { dayOfWeek: 'Monday', runList: [], totalDistance: 5 },
-                    { dayOfWeek: 'Tuesday', runList: [], totalDistance: 3.6 },
-                    { dayOfWeek: 'Wednesday', runList: [], totalDistance: 0 },
-                    { dayOfWeek: 'Thursday', runList: [], totalDistance: 0 },
-                    { dayOfWeek: 'Friday', runList: [], totalDistance: 5 },
-                    { dayOfWeek: 'Saturday', runList: [], totalDistance: 4.5 },
-                    { dayOfWeek: 'Sunday', runList: [], totalDistance: 0 }
-                ] },
                 { weekNumber: 1, weeklyMileage: 18, days: [
                     { dayOfWeek: 'Monday', runList: [], totalDistance: 5 },
-                    { dayOfWeek: 'Tuesday', runList: [], totalDistance: 3.6 },
+                    { dayOfWeek: 'Tuesday', runList: [], totalDistance: 4 },
                     { dayOfWeek: 'Wednesday', runList: [], totalDistance: 0 },
                     { dayOfWeek: 'Thursday', runList: [], totalDistance: 0 },
-                    { dayOfWeek: 'Friday', runList: [], totalDistance: 5 },
-                    { dayOfWeek: 'Saturday', runList: [], totalDistance: 4.5 },
+                    { dayOfWeek: 'Friday', runList: [], totalDistance: 4 },
+                    { dayOfWeek: 'Saturday', runList: [], totalDistance: 5 },
+                    { dayOfWeek: 'Sunday', runList: [], totalDistance: 0 }
+                ] },
+                { weekNumber: 2, weeklyMileage: 18, days: [
+                    { dayOfWeek: 'Monday', runList: [], totalDistance: 5 },
+                    { dayOfWeek: 'Tuesday', runList: [], totalDistance: 4 },
+                    { dayOfWeek: 'Wednesday', runList: [], totalDistance: 0 },
+                    { dayOfWeek: 'Thursday', runList: [], totalDistance: 0 },
+                    { dayOfWeek: 'Friday', runList: [], totalDistance: 4 },
+                    { dayOfWeek: 'Saturday', runList: [], totalDistance: 5 },
                     { dayOfWeek: 'Sunday', runList: [], totalDistance: 0 }
                 ] },
             ]); 

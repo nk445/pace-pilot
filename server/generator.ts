@@ -148,48 +148,54 @@ export function distributeDailyRuns(mileage: number, sessions: number): number[]
     // Mon - Sun
     const dailyMileage = [0, 0, 0, 0, 0, 0, 0];
 
+    if (sessions === 1) {
+        dailyMileage[daysActive[0]] = mileage;
+    }
+
     // divide mileage evenly for 1 or 2 days
-    if (sessions <= 2) {
-        daysActive.forEach(dayIndex => {
-            dailyMileage[dayIndex] = mileage / sessions;
-        });
+    else if (sessions === 2) {
+        dailyMileage[daysActive[1]] = Math.round(mileage / 2);
+        dailyMileage[daysActive[0]] = mileage - dailyMileage[daysActive[1]];
     }
     // Long run is 40% if 3 days
     else if (sessions === 3) {
-        dailyMileage[daysActive[0]] = 
-            dailyMileage[daysActive[1]] =
-            .3 * mileage;
-        dailyMileage[daysActive[2]] = .4 * mileage;
+        dailyMileage[daysActive[1]] = Math.round(.3 * mileage);
+        dailyMileage[daysActive[2]] = Math.round(.4 * mileage);
+        dailyMileage[daysActive[0]] = mileage - (
+            dailyMileage[daysActive[1]] +
+            dailyMileage[daysActive[2]]
+        );
     }
     
     else {
         // distribute mileage across quality sessions first
         let remaining = mileage;
         let easyDays = sessions;
-        daysActive.forEach(dayIndex => {
+        daysActive.forEach((dayIndex: number) => {
             // long run = ~25% if 4+ days
             if (dayIndex === 5) {
-                dailyMileage[dayIndex] = Math.floor(2.5 * mileage) / 10;
+                dailyMileage[dayIndex] = Math.round(.25 * mileage);
                 remaining -= dailyMileage[dayIndex];
                 --easyDays;
             }
 
             // quality sessions = 20%
             else if (dayIndex === 1 || dayIndex === 3) {
-                dailyMileage[dayIndex] = Math.round(mileage * 2) / 10;
+                dailyMileage[dayIndex] = Math.round(.2 * mileage);
                 remaining -= dailyMileage[dayIndex];
                 --easyDays;
             }
         });
 
         // then distribute remaining mileage among easy sessions
-        const easyMileage = Math.round((remaining / easyDays) * 10) / 10;
-        daysActive.forEach((dayIndex, i) => {
+        const easyMileage = Math.round((remaining / easyDays));
+        let alotted = 0;
+        daysActive.forEach((dayIndex: number) => {
             if (dayIndex != 1 &&
                 dayIndex != 3 &&
                 dayIndex != 5) {
                     // alot leftover mileage to last active day
-                    if (i === daysActive.length - 1) {
+                    if (alotted === easyDays - 1) {
                         dailyMileage[dayIndex] = remaining;
                     }
                     else {
@@ -197,6 +203,7 @@ export function distributeDailyRuns(mileage: number, sessions: number): number[]
                     }
                     
                     remaining -= dailyMileage[dayIndex];
+                    ++alotted;
             }
         });
     }

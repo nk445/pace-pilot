@@ -1,6 +1,7 @@
 'use client';
-import WeekItem from './WeekItem';
+import WeekItem from '../../components/WeekItem';
 import type { Week, Day } from '@/types/schedule';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function Schedule() {
     const schedule = JSON.parse(sessionStorage.scheduleData);
@@ -8,10 +9,10 @@ export default function Schedule() {
     return (    
         <>
             <ul>
-                {weeks.map((currWeek: Week, index: number) => (
-                    <li key={index}>
+                {weeks.map((currWeek: Week) => (
+                    <Card key={currWeek.weekNumber}>
                         <WeekItem week={currWeek}/>
-                    </li>
+                    </Card>
                 ))}
             </ul>
         </>

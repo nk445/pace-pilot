@@ -1,14 +1,34 @@
 'use client';
 import WeekItem from '../../components/WeekItem';
-import type { Week, Day } from '@/types/schedule';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import type { Week, Schedule } from '@/types/schedule';
+import { Card } from "@/components/ui/card";
+import { useState, useEffect } from 'react';
+import styles from './page.module.css';
 
 export default function Schedule() {
-    const schedule = JSON.parse(sessionStorage.scheduleData);
+    const [data, setData] = useState("");
+
+    useEffect(() => {
+        const saved = sessionStorage.getItem("scheduleData");
+        if (saved) {
+            setData(saved);
+        }
+    }, []);
+
+    if (!data) {
+        return <p>Loading...</p>;
+    }
+
+    const schedule = JSON.parse(data);
     const weeks = schedule.weeks;
-    return (    
+
+    return (
         <>
-            <ul>
+            <h1 className={styles.title}>
+                {schedule.weeks.length} Week Schedule
+            </h1>
+
+            <ul className={styles.schedule}>
                 {weeks.map((currWeek: Week) => (
                     <Card key={currWeek.weekNumber}>
                         <WeekItem week={currWeek}/>

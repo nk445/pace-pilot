@@ -129,9 +129,10 @@ export function getDays(mileage: number, sessions: number): Day[] {
 
     // generate Day objects based on mileage
     const days = perDayMileage.map((currMileage, i) => {
+        const run = createRun(currMileage);
         const day: Day = {
             dayOfWeek: daysOfWeek[i],
-            runList: [],
+            runList: [run],
             totalDistance: currMileage
         };
         return day;
@@ -209,4 +210,16 @@ export function distributeDailyRuns(mileage: number, sessions: number): number[]
     }
 
     return dailyMileage;
+}
+
+function createRun(distance: number): Run
+{
+    const run: Run = {
+        runId: crypto.randomUUID(),
+        distance,
+        unit: 'mi',
+        type: 'easy'
+    };
+
+    return run;
 }

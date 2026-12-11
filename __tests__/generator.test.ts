@@ -37,7 +37,7 @@ describe('getWeeks', () => {
 
             const weeks = getWeeks(base,
                 target, numWeeks, numWeeklySessions);
-
+            
             expect(weeks).toEqual([
                 { weekNumber: 1, weeklyMileage: 30, days: [
                     { dayOfWeek: 'Monday', runList: [], totalDistance: 3 },
